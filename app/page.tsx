@@ -23,11 +23,12 @@ import {
 } from "react-icons/si";
 import { FaReact, FaNodeJs, FaDocker, FaGitAlt } from "react-icons/fa";
 import { BsDatabase } from "react-icons/bs";
-import { Folder, FolderCodeIcon } from "lucide-react";
+import { Folder, FolderCodeIcon, MapPin } from "lucide-react";
 
 import ContactSection from "@/components/contact/ContactSection";
 
 import AnimatedSection from "@/components/ui/AnimatedSection";
+import AuthorCard from "@/components/author/AuthorCard";
 
 const iconMap: Record<string, any> = {
   SiJavascript, SiTypescript, SiPython, SiHtml5, TbBrandCss3, BsDatabase,
@@ -60,29 +61,42 @@ export default function Home() {
           <AnimatedSection direction="left" delay={200} className="w-full md:w-auto flex flex-col items-center md:items-end justify-center text-center md:text-left relative z-10">
             <div className="flex flex-col items-start md:items-start">
               <h1 className="text-3xl md:text-5xl font-bold text-left text-white mb-4 drop-shadow-2xl"><span className="text-orange-500">Building</span> products,<br /><span className="text-orange-500">Observing</span> life,<br /><span className="text-orange-500">Documenting</span> it all<span className="text-orange-500">!</span></h1>
-              <p className="text-lg md:text-lg text-white/80 text-left drop-shadow-2xl">Software Engineer, Writer by hobby & a Learner for life.</p>
+              <p className="w-full text-left text-lg text-white/80 drop-shadow-2xl">
+                <span className="mr-3 inline-flex items-center gap-1.5 whitespace-nowrap text-sm text-white/70 md:hidden">
+                  <MapPin size={15} className="shrink-0 text-orange-500" aria-hidden="true" />
+                  <span>Bengaluru — India</span>
+                </span>
+                Software Engineer, Writer by hobby & a Learner for life.
+              </p>
               {/* connect */}
-              <div className="flex flex-wrap gap-5 my-4 rounded-2xl justify-center md:justify-start items-center py-3 transition-all duration-300">
-                <Link href="https://linkedin.com/in/abhishekkr-dev" target="_blank" className="group relative flex items-center gap-2 text-white drop-shadow-2xl transition-all">
-                  <IoLogoLinkedin size={24} />
-                  <Tooltip text="LinkedIn" />
-                </Link>
-                <Link href="https://github.com/abhissh11" target="_blank" className="group relative flex items-center gap-2 text-white drop-shadow-2xl transition-all">
-                  <FaGithub size={24} />
-                  <Tooltip text="GitHub" />
-                </Link>
-                <Link href="https://medium.com/@dev.abhishekkr" target="_blank" className="group relative flex items-center gap-2 text-white drop-shadow-2xl transition-all">
-                  <IoLogoMedium size={24} />
-                  <Tooltip text="Medium" />
-                </Link>
-                <Link href="https://x.com/abhishekkr_ssh" target="_blank" className="group relative flex items-center gap-2 text-white drop-shadow-2xl transition-all">
-                  <FaXTwitter size={24} />
-                  <Tooltip text="Twitter" />
-                </Link>
-                <Link href="mailto:abhishekkr.ssh@gmail.com" target="_blank" className="group relative flex items-center gap-2 text-white drop-shadow-2xl transition-all">
-                  <IoMail size={24} />
-                  <Tooltip text="Email" />
-                </Link>
+              <div className="mt-6 mb-4 flex w-full flex-col items-start gap-4 md:my-4 md:flex-row md:flex-wrap md:items-center md:justify-between md:py-3">
+                <p className="hidden items-center gap-1.5 whitespace-nowrap text-sm text-white/70 md:flex">
+                  <MapPin size={15} className="shrink-0 text-orange-500" aria-hidden="true" />
+                  <span>Bengaluru — India</span>
+                </p>
+                <div className="flex items-center gap-5">
+                  <Link href="https://linkedin.com/in/abhishekkr-dev" target="_blank" className="group relative flex items-center gap-2 text-white drop-shadow-2xl transition-all">
+                    <IoLogoLinkedin size={24} />
+                    <Tooltip text="LinkedIn" />
+                  </Link>
+                  <Link href="https://github.com/abhissh11" target="_blank" className="group relative flex items-center gap-2 text-white drop-shadow-2xl transition-all">
+                    <FaGithub size={24} />
+                    <Tooltip text="GitHub" />
+                  </Link>
+                  <Link href="https://medium.com/@dev.abhishekkr" target="_blank" className="group relative flex items-center gap-2 text-white drop-shadow-2xl transition-all">
+                    <IoLogoMedium size={24} />
+                    <Tooltip text="Medium" />
+                  </Link>
+                  <Link href="https://x.com/abhishekkr_ssh" target="_blank" className="group relative flex items-center gap-2 text-white drop-shadow-2xl transition-all">
+                    <FaXTwitter size={24} />
+                    <Tooltip text="Twitter" />
+                  </Link>
+                  <Link href="mailto:abhishekkr.ssh@gmail.com" target="_blank" className="group relative flex items-center gap-2 text-white drop-shadow-2xl transition-all">
+                    <IoMail size={24} />
+                    <Tooltip text="Email" />
+                  </Link>
+                </div>
+
               </div>
             </div>
           </AnimatedSection>
@@ -140,6 +154,10 @@ export default function Home() {
       <ProjectsSection />
       {/* Contact section  */}
       <ContactSection />
+      {/* Author card section */}
+      <AnimatedSection direction="up" delay={100} className="mt-16 p-6 md:p-8 max-w-5xl mx-auto">
+        <AuthorCard />
+      </AnimatedSection>
     </main>
   );
 }
